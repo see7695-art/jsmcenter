@@ -467,6 +467,46 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line);
   .lb-cap{font-size:.84rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 예약숫자 CSS 시작 */
+  .bk[hidden]{display:none}
+  .bk{margin:1.1rem 0 0;padding:1rem 1.1rem;border:1px solid var(--line);
+      border-radius:4px;border-left:4px solid var(--fl,var(--ink-2));
+      background:color-mix(in srgb,var(--fl,var(--ink-2)) 5%,var(--card))}
+  .bk-h{font-family:var(--font-d);font-weight:700;font-size:1rem}
+  .bk-h small{font-weight:400;font-size:.78rem;color:var(--ink-2);margin-left:.4rem}
+  .bk-n{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.75rem 0 0;
+        text-align:center}
+  .bk-n b{display:block;font-family:var(--font-d);font-weight:700;font-size:1.65rem;
+          line-height:1.15;color:var(--fl,var(--ink));letter-spacing:-.02em}
+  .bk-n span{font-size:.76rem;color:var(--ink-2)}
+  .bk-bar{display:flex;align-items:flex-end;gap:6px;height:54px;margin:.9rem 0 .2rem}
+  .bk-bar i{flex:1;height:var(--h);min-height:4px;border-radius:3px 3px 0 0;
+            background:var(--fl,var(--ink-2));opacity:.4;position:relative}
+  .bk-bar i.on{opacity:1}
+  .bk-bar i span{position:absolute;left:0;right:0;bottom:-15px;text-align:center;
+                 font-size:10px;color:var(--ink-2)}
+  .bk-l{margin:1.5rem 0 0;padding:.9rem 0 0;border-top:1px dashed var(--line)}
+  .bk-lh{font-family:var(--font-d);font-weight:700;font-size:.9rem;margin:0 0 .45rem}
+  .bk-lh small{font-weight:400;font-size:.76rem;color:var(--ink-2);margin-left:.35rem}
+  .bk-l ul{list-style:none;margin:0;padding:0}
+  .bk-l li{display:flex;align-items:baseline;gap:.42rem;flex-wrap:wrap;padding:.42rem 0;
+           font-size:.84rem;line-height:1.5;
+           border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+  .bk-l li:last-child{border-bottom:0}
+  .bk-l li b{font-weight:600;color:var(--ink);white-space:nowrap;
+             font-variant-numeric:tabular-nums}
+  .bk-l li span{font-size:.75rem;color:var(--ink-2)}
+  .bk-l li em{font-style:normal;font-weight:600;white-space:nowrap;
+              color:var(--fl,var(--ink))}
+  .bk-l li i{font-style:normal;color:var(--ink-2);white-space:nowrap}
+  .bk-l li u{text-decoration:none;margin-left:auto;white-space:nowrap;
+             font-family:var(--font-d);font-weight:700;font-size:.98rem;
+             letter-spacing:-.01em;color:var(--fl,var(--ink))}
+  .bk-t{margin:1.3rem 0 0;font-size:.86rem;line-height:1.65;color:var(--ink-2)}
+  .bk-t b{color:var(--ink);font-weight:600}
+  @media (max-width:420px){ .bk-n b{font-size:1.4rem}
+    .bk-l li u{margin-left:0} }
+/* 예약숫자 CSS 끝 */
 </style>
 </head>
 <body>
@@ -675,6 +715,7 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line);
         <a class="tel" href="tel:01075010770">010-7501-0770 <small>부바스 미남점</small></a>
         <div class="mtabs" role="tablist" aria-label="부바스 메뉴 종류">
           <button type="button" role="tab" data-m="shop" aria-selected="true">🏠 카페 보기</button>
+          <button type="button" role="tab" data-m="book">📅 예약 현황</button>
           <button type="button" role="tab" data-m="salad">🥗 샐러드</button>
           <button type="button" role="tab" data-m="brunch">🍳 브런치</button>
           <button type="button" role="tab" data-m="pasta">🍝 파스타</button>
@@ -684,6 +725,25 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line);
           <button type="button" role="tab" data-m="drink">☕ 음료</button>
           <button type="button" role="tab" data-m="booze">🍺 주류</button>
         </div>
+<!-- 예약숫자 시작 — _예약숫자넣기.py 가 갈아끼웁니다. 손으로 고치지 마세요 -->
+        <div class="bk" data-gal="book" hidden>
+          <div class="bk-h">🎉 이렇게 많이 찾아 주셨어요
+            <small>2026년 단체 예약</small></div>
+          <div class="bk-n">
+            <div><b>164</b><span>모임</span></div>
+            <div><b>1,707</b><span>분이 오셨어요</span></div>
+            <div><b>10</b><span>평균 인원</span></div>
+          </div>
+          <div class="bk-bar" aria-hidden="true"><i style="--h:49%"><span>월</span></i><i style="--h:54%"><span>화</span></i><i style="--h:66%"><span>수</span></i><i style="--h:69%"><span>목</span></i><i style="--h:74%"><span>금</span></i><i style="--h:100%" class="on"><span>토</span></i><i style="--h:57%"><span>일</span></i></div>
+          <div class="bk-l">
+            <div class="bk-lh">📅 요즘 이런 모임들이 있어요 <small>18건</small></div>
+            <ul><li><b>11월 29일</b><span>일</span><em>강○○님</em><i>오후 2시</i><u>15분</u></li><li><b>11월 29일</b><span>일</span><em>김○○님</em><i>오후 4시 30분</i><u>9분</u></li><li><b>12월 4일</b><span>금</span><em>김○○님</em><i>오후 5시</i><u>12분</u></li><li><b>12월 4일</b><span>금</span><em>김○○님</em><i>오후 5시 30분</i><u>10분</u></li><li><b>12월 6일</b><span>일</span><em>연○○님</em><i>저녁 6시 30분</i><u>7분</u></li><li><b>12월 8일</b><span>화</span><em>정○○님</em><i>오후 5시</i><u>7분</u></li><li><b>12월 8일</b><span>화</span><em>박○○님</em><i>저녁 6시 30분</i><u>10분</u></li><li><b>12월 12일</b><span>토</span><em>이○○님</em><i>저녁 6시</i><u>7분</u></li><li><b>12월 13일</b><span>일</span><em>○○교회</em><i>오후 4시</i><u>15분</u></li><li><b>12월 15일</b><span>화</span><em>진○○님</em><i>오후 5시</i><u>15분</u></li><li><b>12월 16일</b><span>수</span><em>선○○님</em><i>저녁 7시</i><u>40분</u></li><li><b>12월 17일</b><span>목</span><em>김○○님</em><i>오후 5시 30분</i><u>10분</u></li><li><b>12월 19일</b><span>토</span><em>원○○님</em><i>오후 1시</i><u>14분</u></li><li><b>12월 21일</b><span>월</span><em>허○○님</em><i>오후 1시</i><u>8분</u></li><li><b>12월 24일</b><span>목</span><em>박○○님</em><i>저녁 6시 30분</i><u>7분</u></li><li><b>12월 25일</b><span>금</span><em>윤○○님</em><i>점심 12시 30분</i><u>9분</u></li><li><b>12월 28일</b><span>월</span><em>임○○님</em><i>저녁 6시</i><u>22분</u></li><li><b>27년 1월 16일</b><span>토</span><em>이○○님</em><i>저녁 7시</i><u>15분</u></li></ul>
+          </div>
+          <p class="bk-t"><b>토요일</b> <b>점심 12시</b>가 가장 붐벼요 ~
+            <b>8~11명</b> 모임이 가장 흔하고, 가장 큰 모임은 <b>40분</b>이었어요!!<br>
+            붐비는 때는 자리가 금방 차니 <b>미리 말씀해 주시면</b> 잡아 드릴게요~</p>
+        </div>
+        <!-- 예약숫자 끝 -->
         <div class="shots" data-gal="shop">
           <figure tabindex="0" data-i="0" data-desc=""><img src="pics/bubbas-1.jpg" width="1500" height="1000" loading="lazy" alt="샐러드 · 브런치 · 피자">
             <figcaption>샐러드 · 브런치 · 피자</figcaption></figure>
@@ -804,20 +864,18 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line);
         <div class="shots menu" data-gal="dessert" hidden>
           <figure tabindex="0" data-i="0" data-desc="진한 초콜릿 디저트"><img src="pics/menu-22.jpg" width="1000" height="750" loading="lazy" alt="초코폭탄케익">
             <figcaption>초코폭탄케익</figcaption></figure>
-          <figure tabindex="0" data-i="1" data-desc="숟가락으로 떠서"><img src="pics/band-18.jpg" width="1000" height="760" loading="lazy" alt="떠먹는 티라미수">
-            <figcaption>떠먹는 티라미수</figcaption></figure>
-          <figure tabindex="0" data-i="2" data-desc="진한 커피향에 초콜릿 한 겹"><img src="pics/cake-2.jpg" width="339" height="339" loading="lazy" alt="티라미수 초코 케익">
+          <figure tabindex="0" data-i="1" data-desc="진한 커피향에 초콜릿 한 겹"><img src="pics/cake-2.jpg" width="339" height="339" loading="lazy" alt="티라미수 초코 케익">
             <figcaption>티라미수 초코 케익</figcaption></figure>
-          <figure tabindex="0" data-i="3" data-desc="촉촉한 카스테라에 우유크림"><img src="pics/cake-1.jpg" width="278" height="278" loading="lazy" alt="우유크림 카스테라 케익">
+          <figure tabindex="0" data-i="2" data-desc="촉촉한 카스테라에 우유크림"><img src="pics/cake-1.jpg" width="1254" height="1254" loading="lazy" alt="우유크림 카스테라 케익">
             <figcaption>우유크림 카스테라 케익</figcaption></figure>
-          <figure tabindex="0" data-i="4" data-desc="얇은 크레이프를 한 장씩 쌓아"><img src="pics/cake-3.jpg" width="750" height="1000" loading="lazy" alt="밀크 크레이프 케익">
+          <figure tabindex="0" data-i="3" data-desc="얇은 크레이프를 한 장씩 쌓아"><img src="pics/cake-3.jpg" width="1400" height="1400" loading="lazy" alt="밀크 크레이프 케익">
             <figcaption>밀크 크레이프 케익</figcaption></figure>
-          <figure tabindex="0" data-i="5" data-desc="부드럽고 진한 치즈"><img src="pics/cake-5.jpg" width="369" height="369" loading="lazy" alt="치즈케익">
-            <figcaption>치즈케익</figcaption></figure>
-          <figure tabindex="0" data-i="6" data-desc="곱게 간 우유얼음에 팥 한가득"><img src="pics/cake-4.jpg" width="750" height="1000" loading="lazy" alt="밀크빙수">
-            <figcaption>밀크빙수</figcaption></figure>
-          <p class="shots-more">메뉴를 누르시면 크게 보시고 설명도 보실 수 있습니다 · 7가지</p>
-          <p class="shots-also">그 밖에  뉴욕 치즈 케익 · 베리베리 카스테라 케익 · 스위트 고구마 케익 · 뽀로로 딸기·밀크</p>
+          <figure tabindex="0" data-i="4" data-desc="포슬한 고구마 가루에 고구마칩 한 조각"><img src="pics/cake-6.jpg" width="1050" height="1400" loading="lazy" alt="스위트 고구마 케익">
+            <figcaption>스위트 고구마 케익</figcaption></figure>
+          <figure tabindex="0" data-i="5" data-desc="폭신한 카스테라에 딸기와 크림을 얹었습니다"><img src="pics/cake-7.jpg" width="1400" height="1400" loading="lazy" alt="베리베리 카스테라 케익">
+            <figcaption>베리베리 카스테라 케익</figcaption></figure>
+          <p class="shots-more">메뉴를 누르시면 크게 보시고 설명도 보실 수 있습니다 · 6가지</p>
+          <p class="shots-also">그 밖에  뽀로로 딸기·밀크</p>
         </div>
         <div class="shots menu" data-gal="drink" hidden>
           <figure tabindex="0" data-i="0" data-desc="연습장 이용하시는 동안에는 무료입니다"><img src="pics/drink-1.jpg" width="900" height="675" loading="lazy" alt="아메리카노">
@@ -1078,7 +1136,8 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line);
   /* ── 부바스 메뉴 종류 고르기 ─────────────────────── */
   var 탭줄=document.querySelector('.mtabs');
   if(탭줄){
-    var 칸들=[].slice.call(document.querySelectorAll('#bubbas .shots')),
+    /* .bk 는 「📅 예약 현황」 칸이다 — .shots 가 아니라 따로 적어 준다 */
+    var 칸들=[].slice.call(document.querySelectorAll('#bubbas .shots, #bubbas .bk')),
         탭들=[].slice.call(탭줄.querySelectorAll('button[data-m]'));
     탭줄.addEventListener('click', function(e){
       var b=e.target; while(b&&b!==탭줄&&!b.getAttribute('data-m')) b=b.parentNode;
